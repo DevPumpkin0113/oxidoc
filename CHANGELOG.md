@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-29
+
+창 맨 위에 창을 끄는 핸들 바가 생기고, 미리보기에 원본 줄 번호가 보인다.
+
 - 창 맨 위에 창을 끌어 옮기는 핸들 바 추가(위쪽 띠 6px → 18px)
 - 미리보기 왼쪽에 블록마다 원본 줄 번호 표시
 
@@ -115,7 +119,8 @@
 
 업데이트 확인·다운로드·자동 설치 및 설치 파일 배포는 이번 릴리즈 범위 외.
 
-[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.10.0...develop
+[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.11.0...develop
+[0.11.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.11.0
 [0.10.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.10.0
 [0.9.1]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.9.1
 [0.9.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.9.0
