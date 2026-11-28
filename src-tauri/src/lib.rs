@@ -1,3 +1,4 @@
+#[cfg(not(debug_assertions))]
 use tauri::Manager;
 
 #[derive(serde::Serialize)]
@@ -18,19 +19,22 @@ fn runtime_info() -> RuntimeInfo {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
-        // Must be registered first: a second launch hands its file to this
-        // window instead of starting another process on the same app data.
-        .plugin(tauri_plugin_single_instance::init(|app, args, cwd| {
-            if let Some(path) = workspace::launch_path(args, std::path::Path::new(&cwd)) {
-                workspace::queue_launch(app, path);
-            }
-            if let Some(window) = app.get_webview_window("main") {
-                let _ = window.unminimize();
-                let _ = window.show();
-                let _ = window.set_focus();
-            }
-        }))
+    let builder = tauri::Builder::default();
+    // Must be registered first: a second launch hands its file to this window
+    // instead of starting another process on the same app data. Release only,
+    // so a dev build can run next to the installed app (same identifier).
+    #[cfg(not(debug_assertions))]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, cwd| {
+        if let Some(path) = workspace::launch_path(args, std::path::Path::new(&cwd)) {
+            workspace::queue_launch(app, path);
+        }
+        if let Some(window) = app.get_webview_window("main") {
+            let _ = window.unminimize();
+            let _ = window.show();
+            let _ = window.set_focus();
+        }
+    }));
+    builder
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_store::Builder::default().build())
@@ -41,6 +45,8 @@ pub fn run() {
         .manage(workspace::LaunchState::default())
         .manage(workspace::ExternalFiles::default())
         .setup(|app| {
+            #[cfg(debug_assertions)]
+            dev_build::mark_window(app);
             let cwd = std::env::current_dir().unwrap_or_default();
             if let Some(path) = workspace::launch_path(std::env::args_os(), &cwd) {
                 workspace::queue_launch(app.handle(), path);
@@ -94,6 +100,8 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("failed to run Oxidoc");
 }
+#[cfg(debug_assertions)]
+mod dev_build;
 mod fonts;
 mod settings;
 #[cfg(test)]

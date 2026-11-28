@@ -87,6 +87,11 @@ export default function StatusBar() {
         ) : null}
       </div>
       <div className={styles.statusRight}>
+        {import.meta.env.DEV ? (
+          <span className={styles.devBadge} title={t("개발 빌드")}>
+            dev
+          </span>
+        ) : null}
         {updateNotice ? (
           <button
             onClick={() => setSettingsOpen(true)}

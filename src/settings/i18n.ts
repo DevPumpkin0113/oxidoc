@@ -36,6 +36,7 @@ export const english: Record<string, string> = {
     "The app will close during installation and restart when finished.",
   계속: "Continue",
   "업데이트 설정 열기": "Open update settings",
+  "개발 빌드": "Development build",
   "업데이트 {0}": "Update {0}",
   "검색어 지우기": "Clear search",
   "프로젝트를 먼저 열어 주세요.": "Open a project first.",

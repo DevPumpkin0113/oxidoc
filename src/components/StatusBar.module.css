@@ -70,6 +70,18 @@
   padding-right: 8px;
 }
 
+/* Tells the dev build apart from the installed app (agent-kit desktop guide). */
+.statusRight > .devBadge {
+  align-self: center;
+  margin-right: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--warning, #d7ba7d);
+  border-radius: 3px;
+  color: var(--warning, #d7ba7d);
+  font-size: 0.9em;
+  line-height: 14px;
+}
+
 @media (max-width: 760px) {
   .optionalStatus,
   .statusMessage {

@@ -38,6 +38,12 @@
 - `src-tauri/` — 파일 접근은 Rust 명령에서 등록된 프로젝트 경로와 실제 대상 경로를 검증한다. 프런트엔드에 범용 파일·설정 저장 권한을 주지 않는다.
 - `.local/` — 업데이트 서명 키 위치. 열거나 커밋하지 않는다.
 
+## 개발 빌드와 설치 버전
+
+- 개발 빌드는 창 제목 `Oxidoc (dev)`, 회색 작업 표시줄 아이콘, 상태 표시줄 `dev` 배지로 구분한다(`src-tauri/src/dev_build.rs`).
+- 단일 실행은 릴리즈 빌드만 적용돼 설치 버전과 개발 빌드를 함께 켤 수 있다. 식별자(`com.oxidoc.desktop`)가 같아 앱 데이터 폴더(`%APPDATA%\com.oxidoc.desktop`의 `settings.json`·`projects.json`·`sessions.json`·`outside.json`·`recovery/`)를 함께 쓴다. 둘을 동시에 켜면 설정·세션은 나중에 저장한 쪽이 남으므로, 설정·세션·복구 동작을 확인할 때는 설치 버전을 닫는다.
+- 개발 서버 포트 1420(`strictPort`)은 개발 빌드끼리만 겹친다. 이미 쓰고 있으면 `npm run dev:desktop`이 시작하지 않는다.
+
 ## 확정된 결정
 
 - 미리보기 HTML은 허용 목록(`workspace/previewHtml.ts`)만 표시하고 스크립트·스타일·이벤트 속성·폼·임베드·로컬 SVG를 차단하며, 등록 경로 내부 이미지와 상대 문서 링크만 파일 접근을 허용한다 — 보안 경계. 2026-11-17 원시 HTML 전면 차단에서 허용 목록으로 완화(`<details>`·`<kbd>` 등 문서 표현 필요)
