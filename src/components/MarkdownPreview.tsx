@@ -317,7 +317,28 @@ function HighlightedCode({
     />
   );
 }
+/**
+ * Wide tables scroll sideways inside their own box instead of widening the
+ * preview. The source line moves to the box, since scroll sync only reads the
+ * block's direct children.
+ */
+function PreviewTable({
+  "data-source-line": sourceLine,
+  align,
+  children,
+}: {
+  "data-source-line"?: number;
+  align?: React.ComponentProps<"table">["align"];
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className={styles.tableScroll} data-source-line={sourceLine}>
+      <table align={align}>{children}</table>
+    </div>
+  );
+}
 const previewComponents = {
+  table: PreviewTable,
   pre: PreviewCodeBlock,
   h1: PreviewHeading,
   h2: PreviewHeading,

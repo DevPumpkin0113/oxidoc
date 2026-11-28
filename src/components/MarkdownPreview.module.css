@@ -253,11 +253,20 @@
   font-size: calc(var(--ui-font-size, 13px) * 11 / 13);
 }
 
+.tableScroll {
+  overflow-x: auto;
+}
+
 .preview th,
 .preview td {
   padding: 8px;
   border-bottom: 1px solid var(--border);
   text-align: left;
+  /* The preview's `anywhere` and Korean syllable breaks would let table
+     layout shrink short columns to one character; keep words whole and break
+     only text that overflows. */
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 
 .sampleLink {
