@@ -723,6 +723,7 @@ export default function MarkdownPreview({
                   key={block.key}
                   className={styles.block}
                   data-line-offset={block.line - 1}
+                  data-line={block.line}
                 >
                   <PreviewBlock
                     source={blockSource(block, definitions)}
