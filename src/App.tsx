@@ -8,6 +8,7 @@ import Sidebar from "./components/Sidebar";
 import SidebarResizer from "./components/SidebarResizer";
 import StatusBar from "./components/StatusBar";
 import TabBar from "./components/TabBar";
+import WindowHandle from "./components/WindowHandle";
 import WorkbenchOverlays from "./components/WorkbenchOverlays";
 import {
   EmptyWorkspace,
@@ -69,6 +70,7 @@ export default function App() {
           style={{ "--sidebar-width": `${sidebarWidth}px` } as CSSProperties}
           data-tauri-drag-region
         >
+          <WindowHandle />
           {sidebar ? <Sidebar /> : null}
           {sidebar ? <SidebarResizer /> : null}
           <main className={styles.main}>

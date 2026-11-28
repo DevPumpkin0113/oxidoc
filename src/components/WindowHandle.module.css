@@ -1,0 +1,37 @@
+/* Fills the workbench's top padding; the bar is drawn by ::after so it is part
+   of the drag region. Colours: idle grey, hover lighter, dragging warm. */
+.handle {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: var(--handle-margin);
+  right: var(--handle-margin);
+  height: var(--handle-strip);
+  cursor: grab;
+}
+
+.handle::after {
+  content: "";
+  position: absolute;
+  top: calc((var(--handle-strip) - var(--handle-height)) / 2);
+  left: 0;
+  right: 0;
+  height: var(--handle-height);
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--muted) 20%, transparent);
+  pointer-events: none;
+  transition: background-color 0.12s;
+}
+
+.handle:hover::after {
+  background: color-mix(in srgb, var(--text) 70%, transparent);
+}
+
+.handle[data-dragging]::after {
+  background: var(--warning);
+  transition: none;
+}
+
+.handle[data-dragging] {
+  cursor: grabbing;
+}

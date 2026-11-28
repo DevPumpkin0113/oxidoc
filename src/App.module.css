@@ -14,7 +14,12 @@
   grid-template-columns:
     min(var(--sidebar-width, 240px), max(180px, calc(100vw - 372px)))
     6px minmax(0, 1fr);
-  padding: 6px 6px 4px;
+  /* The top padding holds the window drag handle (components/WindowHandle). */
+  --handle-strip: 18px;
+  --handle-height: 2px;
+  --handle-margin: 12px;
+  position: relative;
+  padding: var(--handle-strip) 6px 4px;
 }
 
 .contentPanel {
