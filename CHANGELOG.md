@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-### 수정
+## [0.11.1] - 2026-11-29
 
 - 미리보기 표에서 마지막 열이 길면 짧은 열이 한 글자 폭으로 줄어 글자마다 줄이 바뀌던 문제 수정. 미리보기보다 넓은 표는 가로 스크롤
 
@@ -123,7 +123,8 @@
 
 업데이트 확인·다운로드·자동 설치 및 설치 파일 배포는 이번 릴리즈 범위 외.
 
-[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.11.0...develop
+[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.11.1...develop
+[0.11.1]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.11.1
 [0.11.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.11.0
 [0.10.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.10.0
 [0.9.1]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.9.1

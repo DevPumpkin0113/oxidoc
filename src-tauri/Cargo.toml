@@ -1,6 +1,6 @@
 [package]
 name = "oxidoc"
-version = "0.11.0"
+version = "0.11.1"
 description = "Markdown editor and project manager"
 edition = "2024"
 
