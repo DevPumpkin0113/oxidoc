@@ -11,7 +11,7 @@ import {
   type SearchMatch,
 } from "../workspace/api";
 import { headings, type LinkTarget } from "../workspace/markdown";
-import { documentView } from "../workspace/documentTypes";
+import { documentView, isHtmlFile } from "../workspace/documentTypes";
 import {
   EXTERNAL_PROJECT,
   isDirty,
@@ -233,7 +233,12 @@ const previewOnly = () =>
 
 export function editorAction(id: EditorCommand["id"]) {
   setSettingsOpen(false);
-  if (previewOnly() && id === "find") {
+  // HTML previews have no find bar; their find runs in the editor.
+  if (
+    previewOnly() &&
+    id === "find" &&
+    !isHtmlFile(workspace().activeId ?? "")
+  ) {
     // Search the rendered preview instead of switching to the editor.
     useUi.setState(({ previewFind }) => ({ previewFind: previewFind + 1 }));
     return;

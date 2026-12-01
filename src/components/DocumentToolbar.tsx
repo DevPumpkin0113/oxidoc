@@ -1,6 +1,6 @@
 import { t } from "../settings/i18n";
 import { useWorkspace, type Layout } from "../workspace/store";
-import { isPlainTextFile } from "../workspace/documentTypes";
+import { hasOutline, isPlainTextFile } from "../workspace/documentTypes";
 import type { DocumentSummary } from "../workspace/selectors";
 import { editorAction, setView, toggleOutline } from "../workbench/actions";
 import { showContext } from "../workbench/dialogs";
@@ -65,8 +65,10 @@ export default function DocumentToolbar({
   const view = useWorkspace((state) => state.layout.view);
   const outline = useWorkspace((state) => state.layout.outline);
   const sync = useWorkspace((state) => state.layout.sync);
-  // Plain text has no preview, so view, outline and sync controls are hidden.
+  // Plain text has no preview, so its view switch is hidden; outline and
+  // scroll sync only exist for documents with headings (not HTML).
   const plain = isPlainTextFile(document.id);
+  const outlined = hasOutline(document.id);
   const views: { id: Layout["view"]; label: string; icon: IconName }[] = [
     { id: "edit", label: t("편집"), icon: "code" },
     { id: "split", label: t("분할 보기"), icon: "split" },
@@ -91,7 +93,7 @@ export default function DocumentToolbar({
         disabled: busy,
         run: () => editorAction("redo"),
       },
-      ...(plain
+      ...(!outlined
         ? []
         : ([
             { type: "separator", id: "more-view" },
@@ -166,7 +168,7 @@ export default function DocumentToolbar({
           disabled={busy}
           onClick={() => editorAction("redo")}
         />
-        {plain ? null : (
+        {!outlined ? null : (
           <>
             <Divider secondary />
             <ToolButton

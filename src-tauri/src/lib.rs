@@ -44,6 +44,8 @@ pub fn run() {
         .manage(workspace::WatcherState(std::sync::Mutex::new(None)))
         .manage(workspace::LaunchState::default())
         .manage(workspace::ExternalFiles::default())
+        .manage(html_preview::HtmlPreviews::default())
+        .register_uri_scheme_protocol(html_preview::SCHEME, html_preview::handle)
         .setup(|app| {
             #[cfg(debug_assertions)]
             dev_build::mark_window(app);
@@ -95,7 +97,9 @@ pub fn run() {
             workspace::take_launch_request,
             workspace::register_external_folder,
             workspace::follow_link,
-            workspace::save_open_projects
+            workspace::save_open_projects,
+            html_preview::set_html_preview,
+            html_preview::clear_html_preview
         ])
         .run(tauri::generate_context!())
         .expect("failed to run Oxidoc");
@@ -103,6 +107,7 @@ pub fn run() {
 #[cfg(debug_assertions)]
 mod dev_build;
 mod fonts;
+mod html_preview;
 mod settings;
 #[cfg(test)]
 mod updater_tests;

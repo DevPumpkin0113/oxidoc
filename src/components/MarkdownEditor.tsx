@@ -12,6 +12,9 @@ import { t } from "../settings/i18n";
 import { useEffect, useRef } from "react";
 import * as monaco from "monaco-editor/editor/editor.api.js";
 import "monaco-editor/languages/definitions/markdown/register.js";
+import "monaco-editor/languages/definitions/html/register.js";
+import "monaco-editor/languages/definitions/css/register.js";
+import "monaco-editor/languages/definitions/javascript/register.js";
 import "monaco-editor/editor/contrib/find/browser/findController.js";
 import "monaco-editor/editor/contrib/suggest/browser/suggestController.js";
 import "monaco-editor/editor/contrib/hover/browser/hoverContribution.js";
@@ -24,7 +27,11 @@ import { editorTextAction } from "../workspace/editorTextActions";
 import { pasteEditorImage } from "../workspace/editorImages";
 import { attachMarkdownLinks } from "../workspace/editorLinks";
 import { attachFrontMatter } from "../workspace/editorFrontMatter";
-import { isMermaidFile, isPlainTextFile } from "../workspace/documentTypes";
+import {
+  isHtmlFile,
+  isMermaidFile,
+  isPlainTextFile,
+} from "../workspace/documentTypes";
 import type { TextAction } from "../workspace/textContext";
 import { useWorkspace } from "../workspace/store";
 interface CachedModel {
@@ -126,14 +133,15 @@ export default function MarkdownEditor({
   useEffect(() => {
     if (!container.current) return;
     const key = `${projectPath}\0${documentId}`;
+    const html = isHtmlFile(documentId);
     const markdownTools =
-      !isMermaidFile(documentId) && !isPlainTextFile(documentId);
+      !html && !isMermaidFile(documentId) && !isPlainTextFile(documentId);
     let cached = models.get(key);
     if (!cached || cached.model.isDisposed()) {
       cached = {
         model: monaco.editor.createModel(
           value,
-          markdownTools ? "markdown" : "plaintext",
+          markdownTools ? "markdown" : html ? "html" : "plaintext",
         ),
         view: null,
       };
@@ -173,8 +181,8 @@ export default function MarkdownEditor({
       ? attachFrontMatter(instance)
       : () => {};
     const pasteImage = (event: ClipboardEvent) => {
-      // Pasted images become Markdown image links, which plain text cannot show.
-      if (isPlainTextFile(documentId)) return;
+      // Pasted images become Markdown image links, which only Markdown shows.
+      if (!markdownTools) return;
       if (event.target instanceof HTMLInputElement) return;
       const item = Array.from(event.clipboardData?.items ?? []).find(
         (item) => item.kind === "file" && item.type.startsWith("image/"),

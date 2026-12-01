@@ -47,6 +47,7 @@
 ## 확정된 결정
 
 - 미리보기 HTML은 허용 목록(`workspace/previewHtml.ts`)만 표시하고 스크립트·스타일·이벤트 속성·폼·임베드·로컬 SVG를 차단하며, 등록 경로 내부 이미지와 상대 문서 링크만 파일 접근을 허용한다 — 보안 경계. 2026-11-17 원시 HTML 전면 차단에서 허용 목록으로 완화(`<details>`·`<kbd>` 등 문서 표현 필요)
+- `.html`·`.htm` 파일 미리보기는 예외로 스크립트를 실행한다. 편집기 내용을 Rust 메모리에 토큰으로 두고 `oxidoc-html` 스킴(`src-tauri/src/html_preview.rs`)이 자체 CSP(`default-src 'none'`, 인라인 스크립트·스타일과 `data:`·`blob:`만, `sandbox allow-scripts`)로 내주며, `<iframe sandbox="allow-scripts">`(same-origin 없음)로 표시해 앱 IPC·저장소·파일·네트워크에 닿지 못한다. 앱 CSP는 `frame-src`에 이 스킴만 연다 — 2026-12-01 Markdown 미리보기 스크립트 차단 경계의 HTML 파일 예외로 추가(와이어프레임 HTML 확인 필요). `srcdoc`은 앱 CSP를 물려받아 릴리즈에서 스크립트가 막히므로 쓰지 않는다
 - 원격 이미지는 VS Code 미리보기 정책처럼 https만 기본 표시(리퍼러 없이, 설정으로 끄기), http는 차단. CSP `img-src`에 `https:` 포함 — 2026-11-17 전면 차단에서 변경(README 배지 등 표시 필요, 위험은 이미지 요청에 따른 열람 추적이며 `<img>`라 코드 실행 없음)
 - 배포 자산은 EXE·EXE 서명·`latest.json` 세 파일만 쓰고 MSI는 만들지 않는다 — 2026-11-10 배포 간소화
 - 작업 관리는 Worktree CLI 대신 `.agent/plan.md`·`handoff.md`를 쓴다 — 2026-11-17 전환, 이전 기록은 git 이력에 남음

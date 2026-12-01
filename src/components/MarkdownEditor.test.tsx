@@ -66,6 +66,12 @@ vi.mock("monaco-editor/editor/editor.api.js", () => ({
   MarkerSeverity: { Warning: 4, Info: 2 },
 }));
 vi.mock("monaco-editor/languages/definitions/markdown/register.js", () => ({}));
+vi.mock("monaco-editor/languages/definitions/html/register.js", () => ({}));
+vi.mock("monaco-editor/languages/definitions/css/register.js", () => ({}));
+vi.mock(
+  "monaco-editor/languages/definitions/javascript/register.js",
+  () => ({}),
+);
 vi.mock(
   "monaco-editor/editor/contrib/find/browser/findController.js",
   () => ({}),

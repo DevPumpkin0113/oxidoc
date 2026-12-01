@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { t } from "../settings/i18n";
 import {
   documentView,
+  isHtmlFile,
+  hasOutline,
   isMermaidFile,
   isPlainTextFile,
 } from "../workspace/documentTypes";
@@ -33,7 +35,7 @@ export default function DocumentView({
   );
   const sync = useWorkspace((state) => state.layout.sync);
   const outline =
-    useWorkspace((state) => state.layout.outline) && !isPlainTextFile(id);
+    useWorkspace((state) => state.layout.outline) && hasOutline(id);
   const readOnly = useWorkspace(
     (state) =>
       state.busy ||
@@ -67,9 +69,11 @@ export default function DocumentView({
                 <span>
                   {isPlainTextFile(id)
                     ? "TEXT"
-                    : isMermaidFile(id)
-                      ? "MERMAID"
-                      : "MARKDOWN"}
+                    : isHtmlFile(id)
+                      ? "HTML"
+                      : isMermaidFile(id)
+                        ? "MERMAID"
+                        : "MARKDOWN"}
                 </span>
                 <span>{t("편집")}</span>
               </div>

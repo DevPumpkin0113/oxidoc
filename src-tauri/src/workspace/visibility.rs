@@ -99,12 +99,15 @@ mod tests {
         fs::write(root.join("notes/todo.TXT"), b"text").unwrap();
         fs::create_dir_all(root.join("logs")).unwrap();
         fs::write(root.join("logs/app.Log"), b"text").unwrap();
+        fs::create_dir_all(root.join("wireframe")).unwrap();
+        fs::write(root.join("wireframe/index.HTML"), b"<p>").unwrap();
         let entries = super::super::directory_entries(&root, "").unwrap();
         let entry = |name| entries.iter().find(|entry| entry.name == name).unwrap();
         assert_eq!(entry("docs").has_documents, Some(true));
         assert_eq!(entry("site").has_documents, Some(true));
         assert_eq!(entry("notes").has_documents, Some(true));
         assert_eq!(entry("logs").has_documents, Some(true));
+        assert_eq!(entry("wireframe").has_documents, Some(true));
         assert_eq!(entry("empty").has_children, Some(false));
         // Images open in the app, so their folders show in the default view.
         assert_eq!(entry("assets").has_documents, Some(true));

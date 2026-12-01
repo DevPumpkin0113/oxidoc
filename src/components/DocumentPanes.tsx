@@ -2,7 +2,7 @@ import { lazy, useCallback, useEffect, useMemo } from "react";
 import type { ComponentProps, CSSProperties } from "react";
 import { t } from "../settings/i18n";
 import { effectiveLanguage, useSettings } from "../settings/store";
-import { isMermaidFile } from "../workspace/documentTypes";
+import { isHtmlFile, isMermaidFile } from "../workspace/documentTypes";
 import { headings } from "../workspace/markdown";
 import { countText } from "../workspace/textStats";
 import { useWorkspace } from "../workspace/store";
@@ -14,6 +14,7 @@ import {
 
 const MarkdownEditor = lazy(() => import("./MarkdownEditor"));
 const MarkdownPreview = lazy(() => import("./MarkdownPreview"));
+const HtmlPreview = lazy(() => import("./HtmlPreview"));
 
 // Each pane subscribes to document content itself so typing re-renders only
 // the panes, not the whole workspace.
@@ -52,7 +53,11 @@ type PreviewProps = Omit<ComponentProps<typeof MarkdownPreview>, "content">;
 
 export function DocumentPreview(props: PreviewProps) {
   const content = useSettledContent(props.documentPath ?? "");
-  return <MarkdownPreview {...props} content={content} />;
+  return isHtmlFile(props.documentPath ?? "") ? (
+    <HtmlPreview content={content} desktop={props.desktop ?? false} />
+  ) : (
+    <MarkdownPreview {...props} content={content} />
+  );
 }
 
 export function OutlineList({

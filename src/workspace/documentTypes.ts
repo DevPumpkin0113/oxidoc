@@ -32,13 +32,21 @@ export const isImageFile = (name: string) =>
  */
 export const isPlainTextFile = (name: string) =>
   /\.(txt|log|csv|tsv)$/i.test(name);
+/** HTML pages, run in a sandboxed preview frame (see `HtmlPreview`). */
+export const isHtmlFile = (name: string) => /\.html?$/i.test(name);
+/** Documents with headings to outline and a preview to scroll in sync. */
+export const hasOutline = (name: string) =>
+  !isPlainTextFile(name) && !isHtmlFile(name);
 /** The view a document actually shows; plain text has only the editor. */
 export const documentView = <View extends string>(view: View, id: string) =>
   isPlainTextFile(id) ? "edit" : view;
 
 /** Files the document view lists (see `visibility.rs`). */
 export const isViewableFile = (name: string) =>
-  isDocumentFile(name) || isPlainTextFile(name) || isImageFile(name);
+  isDocumentFile(name) ||
+  isPlainTextFile(name) ||
+  isHtmlFile(name) ||
+  isImageFile(name);
 
 export function visibleEntries(
   entries: Entry[],

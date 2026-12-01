@@ -3,6 +3,12 @@ export const english: Record<string, string> = {
   "파일 보기": "File view",
   "문서 보기": "Documents",
   "일반 텍스트": "Plain Text",
+  "HTML 미리보기": "HTML preview",
+  "미리보기를 불러오지 못했습니다.": "Could not load the preview.",
+  "다시 시도": "Try again",
+  "HTML이 너무 커서 미리보기할 수 없습니다(최대 10MB).":
+    "The HTML is too large to preview (10 MB max).",
+  "미리보기 식별자가 올바르지 않습니다.": "Invalid preview id.",
   "전체 보기": "All files",
   "Mermaid 다이어그램": "Mermaid diagram",
   "Mermaid 미리보기": "Mermaid preview",

@@ -10,12 +10,12 @@ const BINARY_EXTENSIONS: [&str; 30] = [
 pub(super) const MARKDOWN_EXTENSIONS: [&str; 9] = [
     "md", "markdown", "mdown", "mkd", "mkdn", "mdwn", "mdx", "qmd", "rmd",
 ];
-/// Other files the explorer document view lists (Mermaid sources, plain text
-/// and the images an image tab opens); with Markdown, the same as
+/// Other files the explorer document view lists (Mermaid sources, plain text,
+/// HTML and the images an image tab opens); with Markdown, the same as
 /// `isViewableFile`.
-pub(super) const OTHER_VIEWABLE_EXTENSIONS: [&str; 13] = [
-    "mmd", "mermaid", "txt", "log", "csv", "tsv", "png", "jpg", "jpeg", "gif", "webp", "avif",
-    "bmp",
+pub(super) const OTHER_VIEWABLE_EXTENSIONS: [&str; 15] = [
+    "mmd", "mermaid", "txt", "log", "csv", "tsv", "html", "htm", "png", "jpg", "jpeg", "gif",
+    "webp", "avif", "bmp",
 ];
 /// Whether `path` ends in one of `extensions`, ignoring case.
 pub(super) fn has_extension(path: &Path, extensions: &[&str]) -> bool {

@@ -1,7 +1,9 @@
 import { expect, it } from "vitest";
 import {
   documentView,
+  hasOutline,
   isDocumentFile,
+  isHtmlFile,
   isPlainTextFile,
   isImageFile,
   isMarkdownFile,
@@ -23,6 +25,11 @@ it("document extensions and persisted view defaults", () => {
   expect(["a.md", "a.json", "txt"].some(isPlainTextFile)).toBe(false);
   expect(documentView("preview", "notes.txt")).toBe("edit");
   expect(documentView("split", "notes.md")).toBe("split");
+  expect(["a.html", "b.HTM"].every(isHtmlFile)).toBe(true);
+  expect(isHtmlFile("a.xhtml")).toBe(false);
+  expect(documentView("preview", "page.html")).toBe("preview");
+  expect(["page.html", "a.txt"].some(hasOutline)).toBe(false);
+  expect(["a.md", "a.mmd"].every(hasOutline)).toBe(true);
   expect(isMermaidFile("a.mmd")).toBe(true);
   expect(["a.PNG", "b.jpeg", "c.webp"].every(isImageFile)).toBe(true);
   expect(isImageFile("d.svg")).toBe(false);
@@ -49,6 +56,7 @@ it("default view prunes nested non-document/empty folders, all view preserves th
     { path: "notes.txt", name: "notes.txt", isDirectory: false },
     { path: "server.log", name: "server.log", isDirectory: false },
     { path: "data.json", name: "data.json", isDirectory: false },
+    { path: "page.html", name: "page.html", isDirectory: false },
   ];
   const tree = {
     chain: [{ path: "chain/child", name: "child", isDirectory: true }],
@@ -57,6 +65,13 @@ it("default view prunes nested non-document/empty folders, all view preserves th
   };
   expect(
     visibleEntries(entries, tree, "documents").map((entry) => entry.path),
-  ).toEqual(["docs", "notes.MD", "image.png", "notes.txt", "server.log"]);
+  ).toEqual([
+    "docs",
+    "notes.MD",
+    "image.png",
+    "notes.txt",
+    "server.log",
+    "page.html",
+  ]);
   expect(visibleEntries(entries, tree, "all")).toEqual(entries);
 });

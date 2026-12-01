@@ -1,6 +1,7 @@
 import { t } from "../settings/i18n";
 import { useUpdater } from "../settings/updater";
 import {
+  isHtmlFile,
   isImageFile,
   isMermaidFile,
   isPlainTextFile,
@@ -120,14 +121,20 @@ export default function StatusBar() {
             <span className={styles.optionalStatus}>{t("공백: 2")}</span>
             <span>
               <Icon
-                name={isPlainTextFile(active.id) ? "document" : "markdown"}
+                name={
+                  isPlainTextFile(active.id) || isHtmlFile(active.id)
+                    ? "document"
+                    : "markdown"
+                }
                 size={13}
               />
               {isPlainTextFile(active.id)
                 ? t("일반 텍스트")
-                : isMermaidFile(active.id)
-                  ? "Mermaid"
-                  : "Markdown"}
+                : isHtmlFile(active.id)
+                  ? "HTML"
+                  : isMermaidFile(active.id)
+                    ? "Mermaid"
+                    : "Markdown"}
             </span>
           </>
         ) : (
