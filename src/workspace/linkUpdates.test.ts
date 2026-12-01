@@ -91,12 +91,14 @@ describe("이동·이름 변경 시 Markdown 링크 갱신", () => {
         { path: "other.md", text: "[b](b.md)" },
         { path: "docs/a.md", text: "[i](../index.md)" },
         { path: "docs/notes.txt", text: "[a](a.md)" },
+        { path: "guide.markdown", text: "[a](docs/a.md)" },
       ],
       { from: "docs", to: "x/docs" },
     );
     expect(plan.map((item) => [item.oldPath, item.path, item.after])).toEqual([
       ["index.md", "index.md", "[a](x/docs/a.md)"],
       ["docs/a.md", "x/docs/a.md", "[i](../../index.md)"],
+      ["guide.markdown", "guide.markdown", "[a](x/docs/a.md)"],
     ]);
   });
 });

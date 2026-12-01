@@ -1,6 +1,10 @@
 import { Suspense } from "react";
 import { t } from "../settings/i18n";
-import { isMermaidFile } from "../workspace/documentTypes";
+import {
+  documentView,
+  isMermaidFile,
+  isPlainTextFile,
+} from "../workspace/documentTypes";
 import { useWorkspace } from "../workspace/store";
 import type { DocumentSummary } from "../workspace/selectors";
 import { followLink, scroll } from "../workbench/actions";
@@ -23,9 +27,13 @@ export default function DocumentView({
   const id = document.id;
   const projectPath = useWorkspace((state) => state.project?.path);
   const desktop = useWorkspace((state) => state.desktop);
-  const view = useWorkspace((state) => state.layout.view);
+  const view = documentView(
+    useWorkspace((state) => state.layout.view),
+    id,
+  );
   const sync = useWorkspace((state) => state.layout.sync);
-  const outline = useWorkspace((state) => state.layout.outline);
+  const outline =
+    useWorkspace((state) => state.layout.outline) && !isPlainTextFile(id);
   const readOnly = useWorkspace(
     (state) =>
       state.busy ||
@@ -56,7 +64,13 @@ export default function DocumentView({
           {view !== "preview" ? (
             <section className={styles.editorPane} aria-label={t("편집 영역")}>
               <div className={styles.paneLabel}>
-                <span>{isMermaidFile(id) ? "MERMAID" : "MARKDOWN"}</span>
+                <span>
+                  {isPlainTextFile(id)
+                    ? "TEXT"
+                    : isMermaidFile(id)
+                      ? "MERMAID"
+                      : "MARKDOWN"}
+                </span>
                 <span>{t("편집")}</span>
               </div>
               <div className={styles.editorContent}>

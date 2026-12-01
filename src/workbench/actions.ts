@@ -11,6 +11,7 @@ import {
   type SearchMatch,
 } from "../workspace/api";
 import { headings, type LinkTarget } from "../workspace/markdown";
+import { documentView } from "../workspace/documentTypes";
 import {
   EXTERNAL_PROJECT,
   isDirty,
@@ -225,14 +226,19 @@ export function openDocument(id: string) {
     });
 }
 
+/** Whether the active document shows only its preview. */
+const previewOnly = () =>
+  documentView(workspace().layout.view, workspace().activeId ?? "") ===
+  "preview";
+
 export function editorAction(id: EditorCommand["id"]) {
   setSettingsOpen(false);
-  if (workspace().layout.view === "preview" && id === "find") {
+  if (previewOnly() && id === "find") {
     // Search the rendered preview instead of switching to the editor.
     useUi.setState(({ previewFind }) => ({ previewFind: previewFind + 1 }));
     return;
   }
-  if (workspace().layout.view === "preview") setView("split");
+  if (previewOnly()) setView("split");
   useUi.setState(({ command }) => ({
     command: { id, token: (command?.token ?? 0) + 1 },
   }));
@@ -272,7 +278,7 @@ export async function jump(match: SearchMatch) {
   });
   const activeId = workspace().activeId;
   if (!activeId || !sameDocumentPath(activeId, match.path)) return;
-  if (workspace().layout.view === "preview") setView("split");
+  if (previewOnly()) setView("split");
   useUi.setState({
     navigation: {
       documentId: activeId,

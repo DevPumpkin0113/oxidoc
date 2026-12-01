@@ -1,5 +1,6 @@
 import { t } from "../settings/i18n";
 import { useWorkspace, type Layout } from "../workspace/store";
+import { isPlainTextFile } from "../workspace/documentTypes";
 import type { DocumentSummary } from "../workspace/selectors";
 import { editorAction, setView, toggleOutline } from "../workbench/actions";
 import { showContext } from "../workbench/dialogs";
@@ -64,6 +65,8 @@ export default function DocumentToolbar({
   const view = useWorkspace((state) => state.layout.view);
   const outline = useWorkspace((state) => state.layout.outline);
   const sync = useWorkspace((state) => state.layout.sync);
+  // Plain text has no preview, so view, outline and sync controls are hidden.
+  const plain = isPlainTextFile(document.id);
   const views: { id: Layout["view"]; label: string; icon: IconName }[] = [
     { id: "edit", label: t("편집"), icon: "code" },
     { id: "split", label: t("분할 보기"), icon: "split" },
@@ -88,20 +91,24 @@ export default function DocumentToolbar({
         disabled: busy,
         run: () => editorAction("redo"),
       },
-      { type: "separator", id: "more-view" },
-      {
-        label: t("문서 개요"),
-        icon: "outline",
-        checked: outline,
-        run: toggleOutline,
-      },
-      {
-        label: t("스크롤 동기화"),
-        icon: "sync",
-        checked: sync,
-        allowBusy: true,
-        run: toggleSync,
-      },
+      ...(plain
+        ? []
+        : ([
+            { type: "separator", id: "more-view" },
+            {
+              label: t("문서 개요"),
+              icon: "outline",
+              checked: outline,
+              run: toggleOutline,
+            },
+            {
+              label: t("스크롤 동기화"),
+              icon: "sync",
+              checked: sync,
+              allowBusy: true,
+              run: toggleSync,
+            },
+          ] satisfies MenuItem[])),
       { type: "separator", id: "more-save" },
       {
         label: t("다른 이름으로 저장"),
@@ -159,24 +166,28 @@ export default function DocumentToolbar({
           disabled={busy}
           onClick={() => editorAction("redo")}
         />
-        <Divider secondary />
-        <ToolButton
-          icon="outline"
-          label="문서 개요"
-          secondary
-          ref={outlineTrigger}
-          aria-pressed={outline}
-          aria-expanded={outline}
-          aria-controls="document-outline"
-          onClick={toggleOutline}
-        />
-        <ToolButton
-          icon="sync"
-          label="스크롤 동기화"
-          secondary
-          aria-pressed={sync}
-          onClick={toggleSync}
-        />
+        {plain ? null : (
+          <>
+            <Divider secondary />
+            <ToolButton
+              icon="outline"
+              label="문서 개요"
+              secondary
+              ref={outlineTrigger}
+              aria-pressed={outline}
+              aria-expanded={outline}
+              aria-controls="document-outline"
+              onClick={toggleOutline}
+            />
+            <ToolButton
+              icon="sync"
+              label="스크롤 동기화"
+              secondary
+              aria-pressed={sync}
+              onClick={toggleSync}
+            />
+          </>
+        )}
         <Divider />
         <ToolButton
           icon="saveAs"
@@ -207,25 +218,27 @@ export default function DocumentToolbar({
         >
           <Icon name="ellipsis" size={15} />
         </button>
-        <div
-          className={styles.viewSwitch}
-          role="group"
-          aria-label={t("문서 보기 방식")}
-        >
-          {views.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              className={view === item.id ? styles.activeView : ""}
-              aria-label={item.label}
-              title={item.label}
-              aria-pressed={view === item.id}
-              onClick={() => setView(item.id)}
-            >
-              <Icon name={item.icon} size={15} />
-            </button>
-          ))}
-        </div>
+        {plain ? null : (
+          <div
+            className={styles.viewSwitch}
+            role="group"
+            aria-label={t("문서 보기 방식")}
+          >
+            {views.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                className={view === item.id ? styles.activeView : ""}
+                aria-label={item.label}
+                title={item.label}
+                aria-pressed={view === item.id}
+                onClick={() => setView(item.id)}
+              >
+                <Icon name={item.icon} size={15} />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

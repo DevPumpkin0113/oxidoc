@@ -1,7 +1,24 @@
 import type { Entry } from "./api";
+/** Markdown sources; same list as `MARKDOWN_EXTENSIONS` in index.rs. */
+export const MARKDOWN_EXTENSIONS = [
+  "md",
+  "markdown",
+  "mdown",
+  "mkd",
+  "mkdn",
+  "mdwn",
+  "mdx",
+  "qmd",
+  "rmd",
+] as const;
+const markdownPattern = new RegExp(
+  `\\.(${MARKDOWN_EXTENSIONS.join("|")})$`,
+  "i",
+);
+export const isMarkdownFile = (name: string) => markdownPattern.test(name);
 export const isMermaidFile = (name: string) => /\.(mmd|mermaid)$/i.test(name);
 export const isDocumentFile = (name: string) =>
-  /\.(md|mmd|mermaid)$/i.test(name);
+  isMarkdownFile(name) || isMermaidFile(name);
 /**
  * Raster images opened read-only in an image tab (the formats `read_image`
  * serves). SVG stays excluded, as in the preview.
@@ -9,9 +26,19 @@ export const isDocumentFile = (name: string) =>
 export const isImageFile = (name: string) =>
   /\.(png|jpe?g|gif|webp|avif|bmp)$/i.test(name);
 
-/** Files the default explorer view lists (see `visibility.rs`). */
+/**
+ * Plain text: listed in the document view, edited without Markdown tools and
+ * shown without a preview, whatever view the layout asks for.
+ */
+export const isPlainTextFile = (name: string) =>
+  /\.(txt|log|csv|tsv)$/i.test(name);
+/** The view a document actually shows; plain text has only the editor. */
+export const documentView = <View extends string>(view: View, id: string) =>
+  isPlainTextFile(id) ? "edit" : view;
+
+/** Files the document view lists (see `visibility.rs`). */
 export const isViewableFile = (name: string) =>
-  isDocumentFile(name) || isImageFile(name);
+  isDocumentFile(name) || isPlainTextFile(name) || isImageFile(name);
 
 export function visibleEntries(
   entries: Entry[],

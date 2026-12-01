@@ -10,6 +10,7 @@ import remarkGfm from "remark-gfm";
 import { splitBlocks } from "./markdownBlocks";
 import { resolveLink } from "./markdown";
 import { isDocumentUnder, sameDocumentPath } from "./model";
+import { isMarkdownFile } from "./documentTypes";
 
 /** A file or folder moving from one project-relative path to another. */
 export interface PathMove {
@@ -39,7 +40,6 @@ interface Destination {
 }
 
 const parser = unified().use(remarkParse).use(remarkGfm);
-const isMarkdown = (path: string) => /\.md$/i.test(path);
 
 /** Where a path ends up after the move (unchanged when outside it). */
 export function movedPath(path: string, move: PathMove) {
@@ -207,7 +207,7 @@ export function planLinkUpdates(
   move: PathMove,
 ): LinkUpdate[] {
   return files.flatMap((file) => {
-    if (!isMarkdown(file.path)) return [];
+    if (!isMarkdownFile(file.path)) return [];
     const { after, count } = updatedLinks(file.path, file.text, move);
     return count
       ? [

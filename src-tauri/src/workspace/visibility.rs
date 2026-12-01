@@ -1,3 +1,4 @@
+use super::index::{MARKDOWN_EXTENSIONS, OTHER_VIEWABLE_EXTENSIONS, has_extension};
 use super::{Entry, fs};
 use std::path::Path;
 
@@ -43,14 +44,8 @@ fn inspect(
         }
         children = true;
         if kind.is_file()
-            && path.extension().is_some_and(|extension| {
-                // Same list as `isViewableFile` in documentTypes.ts.
-                [
-                    "md", "mmd", "mermaid", "png", "jpg", "jpeg", "gif", "webp", "avif", "bmp",
-                ]
-                .iter()
-                .any(|candidate| extension.to_string_lossy().eq_ignore_ascii_case(candidate))
-            })
+            && (has_extension(&path, &MARKDOWN_EXTENSIONS)
+                || has_extension(&path, &OTHER_VIEWABLE_EXTENSIONS))
         {
             return (Some(true), Some(true));
         }
@@ -95,12 +90,21 @@ mod tests {
         fs::create_dir_all(root.join("assets")).unwrap();
         fs::create_dir_all(root.join("files")).unwrap();
         fs::create_dir_all(root.join("empty-chain/child")).unwrap();
+        fs::create_dir_all(root.join("site")).unwrap();
         fs::write(root.join("docs/nested/flow.MMD"), "graph LR; A-->B").unwrap();
+        fs::write(root.join("site/intro.Markdown"), "# Intro").unwrap();
         fs::write(root.join("assets/image.PNG"), b"image").unwrap();
-        fs::write(root.join("files/notes.txt"), b"text").unwrap();
+        fs::write(root.join("files/data.json"), b"{}").unwrap();
+        fs::create_dir_all(root.join("notes")).unwrap();
+        fs::write(root.join("notes/todo.TXT"), b"text").unwrap();
+        fs::create_dir_all(root.join("logs")).unwrap();
+        fs::write(root.join("logs/app.Log"), b"text").unwrap();
         let entries = super::super::directory_entries(&root, "").unwrap();
         let entry = |name| entries.iter().find(|entry| entry.name == name).unwrap();
         assert_eq!(entry("docs").has_documents, Some(true));
+        assert_eq!(entry("site").has_documents, Some(true));
+        assert_eq!(entry("notes").has_documents, Some(true));
+        assert_eq!(entry("logs").has_documents, Some(true));
         assert_eq!(entry("empty").has_children, Some(false));
         // Images open in the app, so their folders show in the default view.
         assert_eq!(entry("assets").has_documents, Some(true));

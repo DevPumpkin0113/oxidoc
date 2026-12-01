@@ -1,7 +1,10 @@
 import { expect, it } from "vitest";
 import {
+  documentView,
   isDocumentFile,
+  isPlainTextFile,
   isImageFile,
+  isMarkdownFile,
   isMermaidFile,
   visibleEntries,
 } from "./documentTypes";
@@ -9,6 +12,17 @@ import { defaultLayout, parseLayout } from "./store";
 it("document extensions and persisted view defaults", () => {
   expect(["notes.MD", "a.mmd", "a.MERMAID"].every(isDocumentFile)).toBe(true);
   expect(isDocumentFile("README.txt")).toBe(false);
+  const markdown = ["a.markdown", "b.MDOWN", "c.mkd", "d.mkdn", "e.mdwn"];
+  expect([...markdown, "g.qmd", "h.Rmd"].every(isMarkdownFile)).toBe(true);
+  expect(["xmd", "a.md.txt", "a.mmd"].some(isMarkdownFile)).toBe(false);
+  // MDX opens as plain Markdown; its JSX and ESM are not interpreted.
+  expect(isMarkdownFile("page.MDX")).toBe(true);
+  expect(["a.txt", "b.LOG", "c.csv", "d.tsv"].every(isPlainTextFile)).toBe(
+    true,
+  );
+  expect(["a.md", "a.json", "txt"].some(isPlainTextFile)).toBe(false);
+  expect(documentView("preview", "notes.txt")).toBe("edit");
+  expect(documentView("split", "notes.md")).toBe("split");
   expect(isMermaidFile("a.mmd")).toBe(true);
   expect(["a.PNG", "b.jpeg", "c.webp"].every(isImageFile)).toBe(true);
   expect(isImageFile("d.svg")).toBe(false);
@@ -33,6 +47,8 @@ it("default view prunes nested non-document/empty folders, all view preserves th
     { path: "image.png", name: "image.png", isDirectory: false },
     { path: "vector.svg", name: "vector.svg", isDirectory: false },
     { path: "notes.txt", name: "notes.txt", isDirectory: false },
+    { path: "server.log", name: "server.log", isDirectory: false },
+    { path: "data.json", name: "data.json", isDirectory: false },
   ];
   const tree = {
     chain: [{ path: "chain/child", name: "child", isDirectory: true }],
@@ -41,6 +57,6 @@ it("default view prunes nested non-document/empty folders, all view preserves th
   };
   expect(
     visibleEntries(entries, tree, "documents").map((entry) => entry.path),
-  ).toEqual(["docs", "notes.MD", "image.png"]);
+  ).toEqual(["docs", "notes.MD", "image.png", "notes.txt", "server.log"]);
   expect(visibleEntries(entries, tree, "all")).toEqual(entries);
 });

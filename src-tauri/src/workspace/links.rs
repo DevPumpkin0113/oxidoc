@@ -18,10 +18,7 @@ pub struct TextFiles {
 }
 
 fn is_markdown(path: &str) -> bool {
-    path.rsplit('.')
-        .next()
-        .is_some_and(|extension| extension.eq_ignore_ascii_case("md"))
-        && path.contains('.')
+    index::has_extension(Path::new(path), &index::MARKDOWN_EXTENSIONS)
 }
 
 fn markdown_files(files: &ProjectFiles) -> TextFiles {
@@ -76,6 +73,7 @@ mod tests {
         fs::write(root.join("docs/a.md"), "[b](../b.MD)").unwrap();
         fs::write(root.join("b.MD"), "# B").unwrap();
         fs::write(root.join("c.txt"), "text").unwrap();
+        fs::write(root.join("d.markdown"), "# D").unwrap();
         fs::write(root.join("md"), "no extension").unwrap();
         let mut paths: Vec<_> = markdown_files(&ProjectFiles::uncached(&root).unwrap())
             .files
@@ -87,6 +85,7 @@ mod tests {
             paths,
             [
                 ("b.MD".to_string(), "# B".to_string()),
+                ("d.markdown".to_string(), "# D".to_string()),
                 ("docs/a.md".to_string(), "[b](../b.MD)".to_string())
             ]
         );

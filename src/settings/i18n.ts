@@ -1,11 +1,9 @@
 import { effectiveLanguage, useSettings } from "./store";
 export const english: Record<string, string> = {
   "파일 보기": "File view",
-  "기본 보기": "Documents",
+  "문서 보기": "Documents",
+  "일반 텍스트": "Plain Text",
   "전체 보기": "All files",
-  "Markdown·Mermaid 문서와 문서가 있는 폴더만 표시":
-    "Show Markdown/Mermaid documents and their folders",
-  "모든 파일과 폴더 표시": "Show all files and folders",
   "Mermaid 다이어그램": "Mermaid diagram",
   "Mermaid 미리보기": "Mermaid preview",
   "Mermaid 문법을 확인해 주세요.": "Check the Mermaid syntax.",

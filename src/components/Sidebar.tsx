@@ -78,11 +78,9 @@ function ExplorerToolbar() {
       aria-label={t("파일 보기")}
     >
       <button
-        aria-label={t("기본 보기")}
+        aria-label={t("문서 보기")}
         aria-pressed={explorerView === "documents"}
-        title={`${t("기본 보기")} · ${t(
-          "Markdown·Mermaid 문서와 문서가 있는 폴더만 표시",
-        )}`}
+        title={t("문서 보기")}
         onClick={() => setExplorerView("documents")}
       >
         <Icon name="document" size={15} />
@@ -90,7 +88,7 @@ function ExplorerToolbar() {
       <button
         aria-label={t("전체 보기")}
         aria-pressed={explorerView === "all"}
-        title={`${t("전체 보기")} · ${t("모든 파일과 폴더 표시")}`}
+        title={t("전체 보기")}
         onClick={() => setExplorerView("all")}
       >
         <Icon name="files" size={15} />

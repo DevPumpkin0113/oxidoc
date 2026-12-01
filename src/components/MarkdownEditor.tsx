@@ -24,7 +24,7 @@ import { editorTextAction } from "../workspace/editorTextActions";
 import { pasteEditorImage } from "../workspace/editorImages";
 import { attachMarkdownLinks } from "../workspace/editorLinks";
 import { attachFrontMatter } from "../workspace/editorFrontMatter";
-import { isMermaidFile } from "../workspace/documentTypes";
+import { isMermaidFile, isPlainTextFile } from "../workspace/documentTypes";
 import type { TextAction } from "../workspace/textContext";
 import { useWorkspace } from "../workspace/store";
 interface CachedModel {
@@ -126,12 +126,14 @@ export default function MarkdownEditor({
   useEffect(() => {
     if (!container.current) return;
     const key = `${projectPath}\0${documentId}`;
+    const markdownTools =
+      !isMermaidFile(documentId) && !isPlainTextFile(documentId);
     let cached = models.get(key);
     if (!cached || cached.model.isDisposed()) {
       cached = {
         model: monaco.editor.createModel(
           value,
-          isMermaidFile(documentId) ? "plaintext" : "markdown",
+          markdownTools ? "markdown" : "plaintext",
         ),
         view: null,
       };
@@ -164,13 +166,15 @@ export default function MarkdownEditor({
       scrollbar: { verticalScrollbarSize: 7, horizontalScrollbarSize: 7 },
     });
     editor.current = instance;
-    const stopLinkTools = isMermaidFile(documentId)
-      ? () => {}
-      : attachMarkdownLinks(monaco, instance, projectPath, documentId);
-    const stopFrontMatter = isMermaidFile(documentId)
-      ? () => {}
-      : attachFrontMatter(instance);
+    const stopLinkTools = markdownTools
+      ? attachMarkdownLinks(monaco, instance, projectPath, documentId)
+      : () => {};
+    const stopFrontMatter = markdownTools
+      ? attachFrontMatter(instance)
+      : () => {};
     const pasteImage = (event: ClipboardEvent) => {
+      // Pasted images become Markdown image links, which plain text cannot show.
+      if (isPlainTextFile(documentId)) return;
       if (event.target instanceof HTMLInputElement) return;
       const item = Array.from(event.clipboardData?.items ?? []).find(
         (item) => item.kind === "file" && item.type.startsWith("image/"),

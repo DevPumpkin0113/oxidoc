@@ -5,13 +5,30 @@ const BINARY_EXTENSIONS: [&str; 30] = [
     "gz", "7z", "rar", "tar", "exe", "dll", "so", "dylib", "bin", "woff", "woff2", "ttf", "otf",
     "mp3", "mp4", "mov", "wav",
 ];
+/// Markdown sources; same list as `MARKDOWN_EXTENSIONS` in documentTypes.ts.
+/// MDX is listed as plain Markdown: its JSX and ESM are shown as written.
+pub(super) const MARKDOWN_EXTENSIONS: [&str; 9] = [
+    "md", "markdown", "mdown", "mkd", "mkdn", "mdwn", "mdx", "qmd", "rmd",
+];
+/// Other files the explorer document view lists (Mermaid sources, plain text
+/// and the images an image tab opens); with Markdown, the same as
+/// `isViewableFile`.
+pub(super) const OTHER_VIEWABLE_EXTENSIONS: [&str; 13] = [
+    "mmd", "mermaid", "txt", "log", "csv", "tsv", "png", "jpg", "jpeg", "gif", "webp", "avif",
+    "bmp",
+];
+/// Whether `path` ends in one of `extensions`, ignoring case.
+pub(super) fn has_extension(path: &Path, extensions: &[&str]) -> bool {
+    path.extension().is_some_and(|extension| {
+        let extension = extension.to_string_lossy();
+        extensions
+            .iter()
+            .any(|candidate| extension.eq_ignore_ascii_case(candidate))
+    })
+}
 /// Whether a project-relative path names a known binary file type.
 pub(super) fn is_binary_file(path: &str) -> bool {
-    Path::new(path).extension().is_some_and(|extension| {
-        BINARY_EXTENSIONS
-            .iter()
-            .any(|binary| extension.to_string_lossy().eq_ignore_ascii_case(binary))
-    })
+    has_extension(Path::new(path), &BINARY_EXTENSIONS)
 }
 #[derive(Clone, Serialize)]
 pub struct FileIndex {

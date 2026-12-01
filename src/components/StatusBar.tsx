@@ -1,6 +1,10 @@
 import { t } from "../settings/i18n";
 import { useUpdater } from "../settings/updater";
-import { isImageFile, isMermaidFile } from "../workspace/documentTypes";
+import {
+  isImageFile,
+  isMermaidFile,
+  isPlainTextFile,
+} from "../workspace/documentTypes";
 import { useWorkspace } from "../workspace/store";
 import {
   useDocumentSummaries,
@@ -115,8 +119,15 @@ export default function StatusBar() {
             <span className={styles.optionalStatus}>UTF-8</span>
             <span className={styles.optionalStatus}>{t("공백: 2")}</span>
             <span>
-              <Icon name="markdown" size={13} />
-              {isMermaidFile(active.id) ? "Mermaid" : "Markdown"}
+              <Icon
+                name={isPlainTextFile(active.id) ? "document" : "markdown"}
+                size={13}
+              />
+              {isPlainTextFile(active.id)
+                ? t("일반 텍스트")
+                : isMermaidFile(active.id)
+                  ? "Mermaid"
+                  : "Markdown"}
             </span>
           </>
         ) : (
