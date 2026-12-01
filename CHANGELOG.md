@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-01
+
+문서 개요 패널을 끌어서 원하는 자리로 옮길 수 있다.
+
 ### 변경
 
 - 문서 개요 패널: 더 투명한 배경, 머리글 대신 핸들 바와 닫기 버튼. 핸들을 끌어 문서 영역 안에서 옮기고(위치 기억, 더블클릭하면 원래 자리), 제목 단계별 굵기·색, 들여쓰기 안내선, 긴 제목 말줄임
@@ -127,7 +131,8 @@
 
 업데이트 확인·다운로드·자동 설치 및 설치 파일 배포는 이번 릴리즈 범위 외.
 
-[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.11.1...develop
+[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.12.0...develop
+[0.12.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.12.0
 [0.11.1]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.11.1
 [0.11.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.11.0
 [0.10.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.10.0
