@@ -1,0 +1,137 @@
+/* Offsets come from the handle (--outline-right/--outline-top) and are clamped
+   so a position saved in a larger window still keeps the panel inside, 10px
+   (EDGE_GAP in OutlinePanel.tsx) from every edge. */
+.panel {
+  --outline-gap: 10px;
+  --outline-width: min(280px, calc(100% - 24px));
+  --outline-top-clamped: clamp(
+    var(--outline-gap),
+    var(--outline-top, var(--outline-default-top, 10px)),
+    calc(100% - 80px)
+  );
+  position: absolute;
+  z-index: 5;
+  top: var(--outline-top-clamped);
+  right: clamp(
+    var(--outline-gap),
+    var(--outline-right, 12px),
+    calc(100% - var(--outline-width) - var(--outline-gap))
+  );
+  display: flex;
+  flex-direction: column;
+  width: var(--outline-width);
+  max-height: calc(100% - var(--outline-top-clamped) - var(--outline-gap));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px #0005;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 2px 4px 0 10px;
+}
+
+/* Same look as the window handle: idle grey, hover lighter, dragging warm. */
+.handle {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--muted) 20%, transparent);
+  pointer-events: none;
+  transition: background-color 0.12s;
+}
+
+.handle:hover::after {
+  background: color-mix(in srgb, var(--text) 70%, transparent);
+}
+
+.panel[data-dragging] .handle {
+  cursor: grabbing;
+}
+
+.panel[data-dragging] .handle::after {
+  background: var(--warning);
+  transition: none;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.list {
+  padding: 2px 5px 6px;
+}
+
+.list > button {
+  /* Indent step; guides are drawn one per level in the indent. */
+  --outline-step: 12px;
+  width: 100%;
+  padding: 5px 8px 5px
+    calc(10px + var(--outline-indent, 0) * var(--outline-step));
+  font-size: calc(var(--ui-font-size, 13px) * 11 / 13);
+  color: var(--text);
+  text-align: left;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 3px;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(var(--outline-step) - 1px),
+    var(--border) calc(var(--outline-step) - 1px) var(--outline-step)
+  );
+  background-position: 3px 0;
+  background-size: calc(var(--outline-indent, 0) * var(--outline-step)) 100%;
+  background-repeat: no-repeat;
+}
+
+.list > button[data-level="1"] {
+  font-weight: 600;
+}
+
+.list > button[data-level="3"] {
+  color: var(--muted);
+  font-size: calc(var(--ui-font-size, 13px) * 10.5 / 13);
+}
+
+.list > button:hover,
+.close:hover {
+  background-color: var(--hover);
+  color: var(--text);
+}
+
+.list p {
+  font-size: calc(var(--ui-font-size, 13px) * 10 / 13);
+  color: var(--muted);
+  padding: 0 7px;
+}

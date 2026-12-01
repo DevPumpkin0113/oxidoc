@@ -157,6 +157,8 @@ export const english: Record<string, string> = {
   "파일 이동 실패": "Unable to move file",
   "태그 없음": "Untagged",
   "문서 개요 닫기": "Close document outline",
+  "끌어서 옮기기 · 더블클릭하면 원래 자리":
+    "Drag to move · Double-click to reset",
   "명령 팔레트 닫기": "Close command palette",
   탐색기: "Explorer",
   검색: "Search",

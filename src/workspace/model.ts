@@ -42,10 +42,29 @@ export interface Layout {
   sync: boolean;
   /** Sidebar width in CSS pixels; shared by every project tab. */
   sidebarWidth: number;
+  /** Outline panel moved by its handle; `null` keeps the top right corner. */
+  outlinePosition: OutlinePosition | null;
+}
+/** Distances in CSS pixels from the document area's right and top edges. */
+export interface OutlinePosition {
+  right: number;
+  top: number;
 }
 export const SIDEBAR_WIDTH = { min: 180, max: 600, default: 240 } as const;
 export const clampSidebarWidth = (width: number) =>
   Math.round(Math.min(SIDEBAR_WIDTH.max, Math.max(SIDEBAR_WIDTH.min, width)));
+/** Upper bound for a stored offset; the view clamps it to the real area. */
+const MAX_OUTLINE_OFFSET = 10_000;
+const outlineOffset = (value: unknown) =>
+  typeof value === "number" && Number.isFinite(value)
+    ? Math.round(Math.min(MAX_OUTLINE_OFFSET, Math.max(0, value)))
+    : null;
+function parseOutlinePosition(value: unknown): OutlinePosition | null {
+  const data = record(value);
+  const right = outlineOffset(data.right);
+  const top = outlineOffset(data.top);
+  return right === null || top === null ? null : { right, top };
+}
 export const defaultLayout: Layout = {
   explorerView: "documents",
   sidebar: true,
@@ -54,6 +73,7 @@ export const defaultLayout: Layout = {
   outline: false,
   sync: true,
   sidebarWidth: SIDEBAR_WIDTH.default,
+  outlinePosition: null,
 };
 export interface Session {
   paths: string[];
@@ -87,6 +107,7 @@ export function parseLayout(value: unknown): Layout {
       Number.isFinite(data.sidebarWidth)
         ? clampSidebarWidth(data.sidebarWidth)
         : SIDEBAR_WIDTH.default,
+    outlinePosition: parseOutlinePosition(data.outlinePosition),
   };
 }
 

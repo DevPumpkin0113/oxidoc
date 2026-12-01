@@ -588,16 +588,24 @@ describe("하단 프로젝트 탭", () => {
     expect(store.getState().project).toBeNull();
     expect(store.getState().openProjects).toEqual([]);
   });
-  it("사이드바 너비는 탭을 바꾸거나 새 프로젝트를 열어도 유지", async () => {
+  it("사이드바 너비·문서 개요 위치는 탭을 바꾸거나 새 프로젝트를 열어도 유지", async () => {
     const { store, project, other } = fixture();
     await store.getState().initialize(true);
     await store.getState().activate(project);
-    store.getState().setLayout({ sidebarWidth: 320 });
+    store.getState().setLayout({
+      sidebarWidth: 320,
+      outlinePosition: { right: 40, top: 30 },
+    });
     await store.getState().activate(other);
     expect(store.getState().layout.sidebarWidth).toBe(320);
-    store.getState().setLayout({ sidebarWidth: 400 });
+    expect(store.getState().layout.outlinePosition).toEqual({
+      right: 40,
+      top: 30,
+    });
+    store.getState().setLayout({ sidebarWidth: 400, outlinePosition: null });
     await store.getState().activate(project);
     expect(store.getState().layout.sidebarWidth).toBe(400);
+    expect(store.getState().layout.outlinePosition).toBeNull();
   });
   it("탭 순서 변경과 저장된 열린 탭 복원은 등록된 프로젝트만 유지", async () => {
     const { store, project, other, advanced } = fixture();

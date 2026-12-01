@@ -1,5 +1,5 @@
 import { lazy, useCallback, useEffect, useMemo } from "react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import { t } from "../settings/i18n";
 import { effectiveLanguage, useSettings } from "../settings/store";
 import { isMermaidFile } from "../workspace/documentTypes";
@@ -68,10 +68,15 @@ export function OutlineList({
     [content, documentId],
   );
   if (!items.length) return <p>{t("제목이 없습니다.")}</p>;
+  // Levels count from the shallowest heading, so a document without `#`
+  // still starts at the left edge with the strongest style.
+  const top = Math.min(...items.map((heading) => heading.depth));
   return items.map((heading) => (
     <button
       key={heading.id}
-      style={{ paddingLeft: 10 + (heading.depth - 1) * 10 }}
+      data-level={Math.min(heading.depth - top + 1, 3)}
+      style={{ "--outline-indent": heading.depth - top } as CSSProperties}
+      title={heading.title}
       onClick={() => onSelect(heading.line)}
     >
       {heading.title}

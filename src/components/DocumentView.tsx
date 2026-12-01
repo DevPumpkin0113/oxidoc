@@ -3,19 +3,13 @@ import { t } from "../settings/i18n";
 import { isMermaidFile } from "../workspace/documentTypes";
 import { useWorkspace } from "../workspace/store";
 import type { DocumentSummary } from "../workspace/selectors";
-import {
-  closeOutline,
-  followLink,
-  navigateTo,
-  scroll,
-} from "../workbench/actions";
+import { followLink, scroll } from "../workbench/actions";
 import { manageEditor } from "../workbench/menus";
 import { useUi } from "../workbench/uiStore";
 import DocumentToolbar from "./DocumentToolbar";
 import { DiskNotice } from "./WorkspaceNotices";
-import { DocumentEditor, DocumentPreview, OutlineList } from "./DocumentPanes";
-import Icon from "./Icon";
-import ScrollArea from "./ScrollArea";
+import { DocumentEditor, DocumentPreview } from "./DocumentPanes";
+import OutlinePanel from "./OutlinePanel";
 import styles from "./DocumentView.module.css";
 
 const clearCommand = () => useUi.setState({ command: undefined });
@@ -119,31 +113,7 @@ export default function DocumentView({
             </section>
           ) : null}
         </div>
-        {outline ? (
-          <ScrollArea
-            as="aside"
-            id="document-outline"
-            className={styles.outlineBox}
-            viewportClassName={styles.outlinePanel}
-            aria-label={t("문서 개요")}
-          >
-            <div className={styles.outlineHeading}>
-              <h2>{t("문서 개요")}</h2>
-              <button
-                type="button"
-                aria-label={t("문서 개요 닫기")}
-                title={`${t("문서 개요 닫기")} (Esc)`}
-                onClick={closeOutline}
-              >
-                <Icon name="close" size={14} />
-              </button>
-            </div>
-            <OutlineList
-              documentId={id}
-              onSelect={(line) => navigateTo(id, line)}
-            />
-          </ScrollArea>
-        ) : null}
+        {outline ? <OutlinePanel documentId={id} /> : null}
       </div>
     </>
   );

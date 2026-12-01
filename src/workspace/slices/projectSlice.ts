@@ -9,6 +9,7 @@ import {
   record,
   sameDocumentPath,
   type Document,
+  type Layout,
   type Session,
 } from "../model";
 import { queueRecovery } from "./recoverySlice";
@@ -22,6 +23,12 @@ const withTab = (tabs: Project[], project: Project) =>
   tabs.some((tab) => tab.path === project.path)
     ? tabs.map((tab) => (tab.path === project.path ? project : tab))
     : [...tabs, project];
+
+/** Layout values that are app-wide rather than part of a project's layout. */
+const appWideLayout = ({ sidebarWidth, outlinePosition }: Layout) => ({
+  sidebarWidth,
+  outlinePosition,
+});
 
 function without<T>(record: Record<string, T>, key: string) {
   const rest = { ...record };
@@ -123,7 +130,7 @@ export function createProjectSlice(context: SliceContext): ProjectSlice {
       documents: parked.documents,
       activeId: parked.activeId,
       tree: parked.tree,
-      layout: { ...parked.layout, sidebarWidth: get().layout.sidebarWidth },
+      layout: { ...parked.layout, ...appWideLayout(get().layout) },
       recoveryCandidates: parked.recoveryCandidates,
       recoveryError: parked.recoveryError,
       recoveryReady: parked.recoveryReady,
@@ -289,8 +296,7 @@ export function createProjectSlice(context: SliceContext): ProjectSlice {
             )?.id ??
             restored[0]?.id ??
             null,
-          // The sidebar width is app-wide, not part of a project's layout.
-          layout: { ...saved.layout, sidebarWidth: get().layout.sidebarWidth },
+          layout: { ...saved.layout, ...appWideLayout(get().layout) },
           generation: state.generation + 1,
           error:
             unavailable ||

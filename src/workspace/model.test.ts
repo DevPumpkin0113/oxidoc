@@ -19,6 +19,16 @@ describe("작업 공간 모델", () => {
     expect(parseLayout({ sidebarWidth: 10 }).sidebarWidth).toBe(180);
     expect(parseLayout({ sidebarWidth: "300" }).sidebarWidth).toBe(240);
     expect(parseLayout({ sidebarWidth: 312.6 }).sidebarWidth).toBe(313);
+    const outline = (outlinePosition: unknown) =>
+      parseLayout({ outlinePosition }).outlinePosition;
+    expect(outline({ right: 40.4, top: -5 })).toEqual({ right: 40, top: 0 });
+    expect(outline({ right: 1e9, top: 20 })).toEqual({
+      right: 10_000,
+      top: 20,
+    });
+    expect(outline({ right: "40", top: 20 })).toBeNull();
+    expect(outline({ top: 20 })).toBeNull();
+    expect(outline(null)).toBeNull();
     const session = parseSession(
       { paths: ["a/B.md", "A\\b.md", 3, "c.md"], activeId: 7 },
       defaultLayout,
