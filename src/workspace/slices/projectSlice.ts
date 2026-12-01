@@ -25,9 +25,14 @@ const withTab = (tabs: Project[], project: Project) =>
     : [...tabs, project];
 
 /** Layout values that are app-wide rather than part of a project's layout. */
-const appWideLayout = ({ sidebarWidth, outlinePosition }: Layout) => ({
+const appWideLayout = ({
   sidebarWidth,
   outlinePosition,
+  splitRatio,
+}: Layout) => ({
+  sidebarWidth,
+  outlinePosition,
+  splitRatio,
 });
 
 function without<T>(record: Record<string, T>, key: string) {

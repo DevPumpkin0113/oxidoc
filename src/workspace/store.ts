@@ -15,8 +15,10 @@ import type {
 
 export {
   clampSidebarWidth,
+  clampSplitRatio,
   defaultLayout,
   SIDEBAR_WIDTH,
+  SPLIT_RATIO,
   isDirty,
   isDocumentUnder,
   EXTERNAL_PROJECT,

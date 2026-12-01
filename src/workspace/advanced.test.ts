@@ -588,16 +588,18 @@ describe("하단 프로젝트 탭", () => {
     expect(store.getState().project).toBeNull();
     expect(store.getState().openProjects).toEqual([]);
   });
-  it("사이드바 너비·문서 개요 위치는 탭을 바꾸거나 새 프로젝트를 열어도 유지", async () => {
+  it("사이드바 너비·문서 개요 위치·분할 비율은 탭을 바꾸거나 새 프로젝트를 열어도 유지", async () => {
     const { store, project, other } = fixture();
     await store.getState().initialize(true);
     await store.getState().activate(project);
     store.getState().setLayout({
       sidebarWidth: 320,
       outlinePosition: { right: 40, top: 30 },
+      splitRatio: 0.35,
     });
     await store.getState().activate(other);
     expect(store.getState().layout.sidebarWidth).toBe(320);
+    expect(store.getState().layout.splitRatio).toBe(0.35);
     expect(store.getState().layout.outlinePosition).toEqual({
       right: 40,
       top: 30,

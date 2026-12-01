@@ -44,6 +44,8 @@ export interface Layout {
   sidebarWidth: number;
   /** Outline panel moved by its handle; `null` keeps the top right corner. */
   outlinePosition: OutlinePosition | null;
+  /** Editor's share of the split view width (or height when stacked). */
+  splitRatio: number;
 }
 /** Distances in CSS pixels from the document area's right and top edges. */
 export interface OutlinePosition {
@@ -53,6 +55,11 @@ export interface OutlinePosition {
 export const SIDEBAR_WIDTH = { min: 180, max: 600, default: 240 } as const;
 export const clampSidebarWidth = (width: number) =>
   Math.round(Math.min(SIDEBAR_WIDTH.max, Math.max(SIDEBAR_WIDTH.min, width)));
+export const SPLIT_RATIO = { min: 0.2, max: 0.8, default: 0.5 } as const;
+export const clampSplitRatio = (ratio: number) =>
+  Math.round(
+    Math.min(SPLIT_RATIO.max, Math.max(SPLIT_RATIO.min, ratio)) * 1000,
+  ) / 1000;
 /** Upper bound for a stored offset; the view clamps it to the real area. */
 const MAX_OUTLINE_OFFSET = 10_000;
 const outlineOffset = (value: unknown) =>
@@ -74,6 +81,7 @@ export const defaultLayout: Layout = {
   sync: true,
   sidebarWidth: SIDEBAR_WIDTH.default,
   outlinePosition: null,
+  splitRatio: SPLIT_RATIO.default,
 };
 export interface Session {
   paths: string[];
@@ -108,6 +116,10 @@ export function parseLayout(value: unknown): Layout {
         ? clampSidebarWidth(data.sidebarWidth)
         : SIDEBAR_WIDTH.default,
     outlinePosition: parseOutlinePosition(data.outlinePosition),
+    splitRatio:
+      typeof data.splitRatio === "number" && Number.isFinite(data.splitRatio)
+        ? clampSplitRatio(data.splitRatio)
+        : SPLIT_RATIO.default,
   };
 }
 

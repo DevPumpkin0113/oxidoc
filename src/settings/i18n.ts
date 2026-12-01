@@ -501,6 +501,9 @@ export const english: Record<string, string> = {
   "끌어서 사이드바 너비 조절, 왼쪽 끝까지 끌면 닫기 (더블클릭: 기본값)":
     "Drag to resize the sidebar, all the way left to close it (double-click: default)",
   "외부 변경을 먼저 확인해 주세요": "Review the external changes first",
+  "편집·미리보기 비율": "Editor and preview ratio",
+  "끌어서 편집·미리보기 비율 조절 (더블클릭: 반반)":
+    "Drag to resize the editor and preview (double-click: half and half)",
 };
 export function translate(
   text: string,

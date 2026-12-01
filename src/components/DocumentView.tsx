@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { t } from "../settings/i18n";
 import {
   documentView,
@@ -16,6 +16,8 @@ import DocumentToolbar from "./DocumentToolbar";
 import { DiskNotice } from "./WorkspaceNotices";
 import { DocumentEditor, DocumentPreview } from "./DocumentPanes";
 import OutlinePanel from "./OutlinePanel";
+import SplitResizer from "./SplitResizer";
+import { SPLIT_VARIABLE, splitStyle } from "./splitLayout";
 import styles from "./DocumentView.module.css";
 
 const clearCommand = () => useUi.setState({ command: undefined });
@@ -34,6 +36,7 @@ export default function DocumentView({
     id,
   );
   const sync = useWorkspace((state) => state.layout.sync);
+  const splitRatio = useWorkspace((state) => state.layout.splitRatio);
   const outline =
     useWorkspace((state) => state.layout.outline) && hasOutline(id);
   const readOnly = useWorkspace(
@@ -62,6 +65,11 @@ export default function DocumentView({
           role="tabpanel"
           aria-labelledby={`tab-${id}`}
           className={`${styles.documentArea} ${view === "split" ? styles.splitView : ""}`}
+          style={
+            view === "split"
+              ? ({ [SPLIT_VARIABLE]: splitStyle(splitRatio) } as CSSProperties)
+              : undefined
+          }
         >
           {view !== "preview" ? (
             <section className={styles.editorPane} aria-label={t("편집 영역")}>
@@ -98,6 +106,7 @@ export default function DocumentView({
               </div>
             </section>
           ) : null}
+          {view === "split" ? <SplitResizer /> : null}
           {view !== "edit" ? (
             <section
               className={styles.previewPane}

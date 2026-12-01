@@ -19,6 +19,12 @@ describe("작업 공간 모델", () => {
     expect(parseLayout({ sidebarWidth: 10 }).sidebarWidth).toBe(180);
     expect(parseLayout({ sidebarWidth: "300" }).sidebarWidth).toBe(240);
     expect(parseLayout({ sidebarWidth: 312.6 }).sidebarWidth).toBe(313);
+    const split = (splitRatio: unknown) =>
+      parseLayout({ splitRatio }).splitRatio;
+    expect(split(0.6234)).toBe(0.623);
+    expect(split(0.05)).toBe(0.2);
+    expect(split(2)).toBe(0.8);
+    expect(split("0.3")).toBe(0.5);
     const outline = (outlinePosition: unknown) =>
       parseLayout({ outlinePosition }).outlinePosition;
     expect(outline({ right: 40.4, top: -5 })).toEqual({ right: 40, top: 0 });

@@ -1,0 +1,70 @@
+/* A 6px strip centred on the pane border, laid over the grid; the accent line
+   appears on hover, focus and drag, like the sidebar handle. */
+.resizer {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: var(--split-editor, 50%);
+  width: 6px;
+  margin-left: -3px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 2px;
+  border-radius: 1px;
+  background: transparent;
+}
+
+.stacked {
+  top: var(--split-editor, 50%);
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 6px;
+  margin: -3px 0 0;
+  cursor: row-resize;
+}
+
+.stacked::after {
+  top: 2px;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 2px;
+}
+
+.resizer:hover::after {
+  background: var(--accent);
+  transition: background-color 0.1s 0.15s;
+}
+
+.dragging::after,
+.resizer:focus-visible::after {
+  background: var(--accent);
+  transition: none;
+}
+
+.resizer:focus-visible {
+  outline: none;
+}
+
+/* Keeps the resize cursor and stops text selection while the pointer is captured. */
+:global(body).resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+:global(body).resizingRows {
+  cursor: row-resize;
+  user-select: none;
+}

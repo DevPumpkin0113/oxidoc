@@ -7,7 +7,8 @@
 }
 
 .splitView {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  position: relative;
+  grid-template-columns: minmax(0, var(--split-editor, 50%)) minmax(0, 1fr);
 }
 
 .editorPane,
@@ -80,7 +81,7 @@
 @media (max-width: 760px) {
   .splitView {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, var(--split-editor, 50%)) minmax(0, 1fr);
   }
   .splitView .previewPane {
     border-left: none;
