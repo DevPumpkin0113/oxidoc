@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-01
+
+HTML 파일을 스크립트까지 실행해 미리보고, Markdown 확장자 여러 종과 일반 텍스트 파일을 열 수 있다. 분할 보기의 편집·미리보기 비율을 끌어서 바꾼다.
+
+- HTML 미리보기는 앱·파일·네트워크와 분리된 샌드박스에서 실행해 외부 CDN·별도 CSS·JS 파일은 불러오지 않는다. 한 파일로 된 HTML(와이어프레임 등)용이다.
+
 ### 추가
 
 - `.markdown`·`.mdown`·`.mkd`·`.mkdn`·`.mdwn`·`.mdx`·`.qmd`·`.rmd` 파일을 Markdown 문서로 열기(탐색기 문서 보기·아이콘·미리보기·이동 시 링크 갱신). `.mdx`는 MDX 문법(JSX·`import`) 해석 없이 일반 Markdown으로 표시
@@ -142,7 +148,8 @@
 
 업데이트 확인·다운로드·자동 설치 및 설치 파일 배포는 이번 릴리즈 범위 외.
 
-[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.12.0...develop
+[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.13.0...develop
+[0.13.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.13.0
 [0.12.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.12.0
 [0.11.1]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.11.1
 [0.11.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.11.0
