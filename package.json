@@ -1,10 +1,10 @@
 {
   "name": "oxidoc",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "private": true,
   "type": "module",
   "overrides": {
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "minimatch": "11.0.5"
   },
   "engines": {
@@ -43,7 +43,7 @@
     "@tauri-apps/plugin-store": "2.5.0",
     "@tauri-apps/plugin-updater": "2.14.1",
     "@vscode/codicons": "0.0.46-24",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "material-icon-theme": "5.40.0",
     "mermaid": "12.3.0",
     "monaco-editor": "0.57.0",

@@ -2,9 +2,17 @@
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-19
+
+사이드바를 닫아도 창 왼쪽 끝 핸들을 끌어 다시 열 수 있다.
+
 ### 변경
 
 - 사이드바를 닫아도 창 왼쪽 끝에 너비 조절 핸들이 남아, 오른쪽으로 끌어 다시 열 수 있음(더블클릭하면 기본 너비로 열기)
+
+### 보안
+
+- DOMPurify를 3.5.1로 올림(`SAFE_FOR_TEMPLATES` 우회 권고 GHSA-qm7q-q8h9-jg8q·GHSA-hrxw-jjj6-2g2j 대응). Oxidoc은 이 옵션을 쓰지 않지만 Mermaid·Monaco가 같은 패키지를 씀
 
 ## [0.13.0] - 2026-12-01
 
@@ -152,7 +160,8 @@ HTML 파일을 스크립트까지 실행해 미리보고, Markdown 확장자 여
 
 업데이트 확인·다운로드·자동 설치 및 설치 파일 배포는 이번 릴리즈 범위 외.
 
-[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.13.0...develop
+[Unreleased]: https://github.com/DevPumpkin0113/oxidoc/compare/v0.13.1...develop
+[0.13.1]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.13.1
 [0.13.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.13.0
 [0.12.0]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.12.0
 [0.11.1]: https://github.com/DevPumpkin0113/oxidoc/releases/tag/v0.11.1
