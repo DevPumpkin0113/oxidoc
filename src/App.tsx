@@ -72,7 +72,9 @@ export default function App() {
         >
           <WindowHandle />
           {sidebar ? <Sidebar /> : null}
-          {sidebar ? <SidebarResizer /> : null}
+          {/* Rendered while closed too, as the edge handle that reopens the
+              sidebar; the same element keeps the pointer while it opens. */}
+          <SidebarResizer />
           <main className={styles.main}>
             <TabBar />
             <ContentPanel />

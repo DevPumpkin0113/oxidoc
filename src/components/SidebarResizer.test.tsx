@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, it } from "vitest";
 import SidebarResizer from "./SidebarResizer";
 import { defaultLayout, useWorkspace } from "../workspace/store";
@@ -63,4 +63,49 @@ it("끄는 중 취소되면 원래 너비로 되돌림", () => {
   fireEvent.pointerCancel(handle, { clientX: 400, pointerId: 1 });
   expect(width()).toBe(240);
   expect(workbench.style.getPropertyValue("--sidebar-width")).toBe("240px");
+});
+
+it("닫힌 사이드바는 왼쪽 끝 핸들로 남고, 충분히 오른쪽으로 끌면 그 너비로 열림", () => {
+  act(() => useWorkspace.getState().setLayout({ sidebar: false }));
+  const { workbench, handle } = setup();
+  expect(handle).toHaveAttribute("aria-valuenow", "0");
+  fireEvent.pointerDown(handle, { button: 0, clientX: 0, pointerId: 1 });
+  fireEvent.pointerMove(handle, { clientX: 80, pointerId: 1 });
+  expect(useWorkspace.getState().layout.sidebar).toBe(false);
+  expect(workbench.hasAttribute("data-sidebar-collapsing")).toBe(false);
+  fireEvent.pointerMove(handle, { clientX: 300, pointerId: 1 });
+  expect(useWorkspace.getState().layout.sidebar).toBe(true);
+  expect(workbench.style.getPropertyValue("--sidebar-width")).toBe("300px");
+  expect(width()).toBe(240);
+  fireEvent.pointerUp(handle, { clientX: 300, pointerId: 1 });
+  expect(width()).toBe(300);
+  expect(screen.getByRole("separator")).toBe(handle);
+});
+
+it("닫힌 핸들을 조금만 끌거나 열던 중 취소하면 닫힌 채로 둠", () => {
+  act(() => useWorkspace.getState().setLayout({ sidebar: false }));
+  const { handle } = setup();
+  fireEvent.pointerDown(handle, { button: 0, clientX: 0, pointerId: 1 });
+  fireEvent.pointerUp(handle, { clientX: 100, pointerId: 1 });
+  expect(useWorkspace.getState().layout.sidebar).toBe(false);
+  fireEvent.pointerDown(handle, { button: 0, clientX: 0, pointerId: 1 });
+  fireEvent.pointerMove(handle, { clientX: 300, pointerId: 1 });
+  fireEvent.pointerCancel(handle, { clientX: 300, pointerId: 1 });
+  expect(useWorkspace.getState().layout.sidebar).toBe(false);
+  expect(width()).toBe(240);
+});
+
+it("닫힌 핸들은 →·Enter·더블클릭으로도 열림", () => {
+  useWorkspace.getState().setLayout({ sidebar: false, sidebarWidth: 320 });
+  const { handle } = setup();
+  fireEvent.keyDown(handle, { key: "ArrowRight" });
+  expect(useWorkspace.getState().layout.sidebar).toBe(true);
+  expect(width()).toBe(320);
+  act(() => useWorkspace.getState().setLayout({ sidebar: false }));
+  fireEvent.keyDown(handle, { key: "Enter" });
+  expect(useWorkspace.getState().layout.sidebar).toBe(true);
+  act(() => useWorkspace.getState().setLayout({ sidebar: false }));
+  fireEvent.doubleClick(handle);
+  expect(useWorkspace.getState().layout.sidebar).toBe(true);
+  expect(width()).toBe(240);
 });

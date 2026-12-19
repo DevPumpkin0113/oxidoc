@@ -16,6 +16,16 @@
   background: transparent;
 }
 
+/* With the sidebar closed the handle sits in the workbench's left padding,
+   outside the grid, so the content panel keeps its place. */
+.closed {
+  position: absolute;
+  top: var(--handle-strip, 18px);
+  bottom: 4px;
+  left: 0;
+  width: 6px;
+}
+
 /* Hover shows the line after a short delay; leaving or releasing hides it at once. */
 .resizer:hover::after {
   background: var(--accent);

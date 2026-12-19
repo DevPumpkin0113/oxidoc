@@ -502,6 +502,8 @@ export const english: Record<string, string> = {
     "Drag to resize the sidebar, all the way left to close it (double-click: default)",
   "외부 변경을 먼저 확인해 주세요": "Review the external changes first",
   "편집·미리보기 비율": "Editor and preview ratio",
+  "오른쪽으로 끌어서 사이드바 열기 (더블클릭: 기본 너비로 열기)":
+    "Drag right to open the sidebar (double-click: open at the default width)",
   "끌어서 편집·미리보기 비율 조절 (더블클릭: 반반)":
     "Drag to resize the editor and preview (double-click: half and half)",
 };
